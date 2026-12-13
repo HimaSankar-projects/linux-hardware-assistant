@@ -33,6 +33,10 @@ def create_web_app(
 
     app = FastAPI(title="Local Linux Hardware Q&A Assistant", version="1.0.0")
 
+    @app.get("/health")
+    def health() -> dict[str, str]:
+        return {"status": "ok", "execution_mode": app_agent.executor.mode}
+
     @app.get("/", response_class=HTMLResponse)
     def index() -> HTMLResponse:
         if not STATIC_INDEX.is_file():

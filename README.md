@@ -60,6 +60,9 @@ A production-grade, deterministic conversational assistant that answers natural-
 ├── .env.example
 ├── README.md
 ├── requirements.txt
+├── app/
+│   ├── __init__.py
+│   └── main.py                   # Render / Uvicorn ASGI entrypoint (`app.main:app`)
 ├── scripts/
 │   └── setup_sudoers.sh          # Configures /etc/sudoers.d/hw-assistant for dmidecode
 ├── src/
@@ -122,7 +125,11 @@ python -m src.main --cli --provider ollama
 ```bash
 python -m src.main --web --port 8000
 ```
-Then open `http://127.0.0.1:8000` in your browser.
+Or launch directly via Uvicorn (e.g., for Render deployment):
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port 10000
+```
+Then open `http://127.0.0.1:8000` (or port `10000`) in your browser.
 
 ### 3. Direct Hardware Snapshot (No LLM Key Required)
 ```bash

@@ -348,3 +348,15 @@ def test_web_api_endpoints_and_security_block() -> None:
 
     reset = routes["/api/reset"]()
     assert reset == {"ok": True, "cached_tools": []}
+
+    health = routes["/health"]()
+    assert health["status"] == "ok"
+
+
+def test_asgi_entrypoint_app_main_imports_cleanly() -> None:
+    from app.main import app as asgi_app
+
+    route_paths = {route.path for route in asgi_app.routes}
+    assert "/health" in route_paths
+    assert "/api/chat" in route_paths
+    assert "/api/status" in route_paths

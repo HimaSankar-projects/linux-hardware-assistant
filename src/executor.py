@@ -497,7 +497,12 @@ def get_host_psutil_snapshot() -> dict[str, Any]:
     """Read safe cross-platform host metrics via psutil/platform for demo diagnostics."""
     mem = psutil.virtual_memory()
     disk = psutil.disk_usage(os.path.abspath(os.sep))
-    battery = psutil.sensors_battery() if hasattr(psutil, "sensors_battery") else None
+    battery = None
+    if hasattr(psutil, "sensors_battery"):
+        try:
+            battery = psutil.sensors_battery()
+        except Exception:
+            battery = None
     return {
         "host_os": platform.system(),
         "host_release": platform.release(),

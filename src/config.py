@@ -30,13 +30,15 @@ class Settings(BaseSettings):
 
     @field_validator("llm_provider", mode="before")
     @classmethod
-    def _normalize_provider(cls, value: str) -> str:
-        return str(value).strip().lower()
+    def _normalize_provider(cls, value: str | None) -> str:
+        cleaned = str(value or "").strip().lower()
+        return cleaned or "gemini"
 
     @field_validator("hw_execution_mode", mode="before")
     @classmethod
-    def _normalize_mode(cls, value: str) -> str:
-        return str(value).strip().lower()
+    def _normalize_mode(cls, value: str | None) -> str:
+        cleaned = str(value or "").strip().lower()
+        return cleaned or "auto"
 
 
 @lru_cache(maxsize=1)
